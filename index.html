@@ -455,6 +455,83 @@
   .faq-item:last-child { border-bottom: none; }
   .faq-q { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
   .faq-a { font-size: 13.5px; color: var(--ink-soft); }
+  .target-pill {
+    display: inline-block;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin: 0 0 10px 6px;
+  }
+  .mobile-bridge {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .btn-copy-pc {
+    appearance: none;
+    border: 1px solid #93c5fd;
+    background: #eff6ff;
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-copy-pc:hover { background: #dbeafe; }
+  .copy-feedback {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--teal);
+  }
+  .skydive-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+  .skydive-table th, .skydive-table td {
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .skydive-table th {
+    background: #f8fafc;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .skydive-table th.win {
+    background: #eff6ff;
+    color: var(--blue);
+  }
+  .skydive-table td.win {
+    background: #f8fbff;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .skydive-note {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
   footer {
     text-align: center;
     font-size: 12.5px;
@@ -473,11 +550,12 @@
   <section class="hero" id="top-tracks">
     <div>
       <div class="alert-hook">❗ 팀장님: "어제 보낸 매출 엑셀에 9,999,999원 오타 있는데요?"</div><br />
-      <span class="eyebrow">AI 세팅 대행 7~38만 원 대신, 평생 쓰는 내 폴더 AI 팀</span>
-      <h1>ChatGPT 웹 복붙은 끝.<br />말 한마디로 <span>엑셀·문서·노션</span>까지 끝내는 6단 AI 팀</h1>
+      <span class="eyebrow">이미 월 $20+ AI 구독 중인 PC 실무자 전용</span>
+      <span class="target-pill">Windows · Mac 전용 (모바일 제외)</span>
+      <h1>월 $100 스카이다이브 없이,<br /><span>월 $20 구독</span>으로 엑셀·문서·노션 끝내기</h1>
       <p class="lead">
         매번 채팅창에 파일을 올리고 오타를 눈으로 다시 찾느라 지치셨나요?
-        코딩 문법을 배우지 않고도 <strong>36건 매출 실습으로 10분 만에 원리를 익힌 뒤, 수백 행 엑셀(.xlsx)·회의록·노션 업무 보드</strong>까지 그대로 확장하는 A4 80p+ 실전 가이드입니다.
+        <strong>이미 ChatGPT Plus·Claude Pro(월 $20+)를 쓰고 계신 PC 실무자</strong>라면 추가 고가 구독 없이, <strong>36건 매출 실습부터 엑셀(.xlsx)·회의록·노션 보드</strong>까지 내 폴더 안에서 끝내는 A4 80p+ 실전 가이드입니다.
       </p>
       <div class="cta-stack">
         <a class="btn-cta btn-primary" href="https://www.inflearn.com/clip/2369" data-goatcounter-click="cta-inflearn-2369-top" data-goatcounter-title="허브 상단 → 인프런 2369" target="_blank" rel="noopener noreferrer">
@@ -493,6 +571,11 @@
       </div>
       <div class="hero-note">
         결제 전 가볍게 먼저 보시려면 <a href="https://www.inflearn.com/clip/2167" data-goatcounter-click="cta-inflearn-2167-free" data-goatcounter-title="허브 → 인프런 무료 2167" target="_blank" rel="noopener noreferrer" style="color: var(--blue); font-weight: 800;">인프런 무료 비교표 &amp; 체크리스트(#2167)</a>를 먼저 확인해 보세요.
+      </div>
+      <div class="mobile-bridge">
+        <span>📱 <strong>지금 스마트폰으로 보고 계신가요?</strong> 이 가이드는 PC(Windows·Mac) 실습용입니다.</span>
+        <button type="button" class="btn-copy-pc" id="btnCopyPcLink" data-goatcounter-click="cta-copy-pc-link" data-goatcounter-title="모바일 → PC에서 열기 링크 복사">PC에서 열 링크 복사</button>
+        <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
       </div>
     </div>
     <div class="cover-mock">
@@ -535,6 +618,51 @@
       <a class="btn-cta btn-primary" href="#two-track" style="display:inline-block; padding:11px 18px;">
         <span class="btn-main" style="font-size:14px;">아래에서 PDF · 스타터 킷 2가지 트랙 비교하기 ↓</span>
       </a>
+    </div>
+  </section>
+
+  <section class="section" id="skydive-compare">
+    <span class="section-kicker">2026.12 최신 비교 · OpenAI 스카이다이브 출시 이슈</span>
+    <h2>스카이다이브(월 $100~) vs 클로드 코드(월 $20) — 내 업무엔 뭐가 맞을까요?</h2>
+    <p class="section-sub">2026년 12월 공개된 OpenAI 스카이다이브(Skydive)는 화면을 보며 마우스를 클릭하는 도구이고, 클로드 코드(Agent CLI)는 지정된 폴더 안에서 파일·엑셀·노션을 직접 정리하는 도구입니다.</p>
+    <table class="skydive-table">
+      <thead>
+        <tr>
+          <th style="width:20%;">비교 항목</th>
+          <th style="width:38%;">OpenAI 스카이다이브 (Skydive)</th>
+          <th class="win" style="width:42%;">클로드 코드 · Agent CLI (본책)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>필요 요금제</strong></td>
+          <td>ChatGPT Pro <strong>$100 ~ $500/월</strong> (Plus 기본 미포함)</td>
+          <td class="win">Claude Pro <strong>$20/월</strong> (이미 쓰는 구독 활용)</td>
+        </tr>
+        <tr>
+          <td><strong>주간 사용 · 과금</strong></td>
+          <td>Pro 100 기준 주 ~5시간 (음성 대기 중에도 차감)</td>
+          <td class="win">지시할 때만 실행 · 한도 시 Antigravity CLI 교대</td>
+        </tr>
+        <tr>
+          <td><strong>보안 · 노출 범위</strong></td>
+          <td><strong>전체 화면</strong> 영상 인식 (특정 창 가리기 미지원)</td>
+          <td class="win"><strong>지정한 폴더 1곳</strong>만 격리 실행 (원본 보호)</td>
+        </tr>
+        <tr>
+          <td><strong>오류 확인 방식</strong></td>
+          <td>빠른 마우스 조작을 눈으로 감시 (Esc 정지)</td>
+          <td class="win">Stop Hook 자동 차단 + 건수 대조로 자가 수정</td>
+        </tr>
+        <tr>
+          <td><strong>잘 맞는 업무</strong></td>
+          <td>API 없는 구형 GUI·웹 1회성 클릭 작업</td>
+          <td class="win">엑셀·문서·회의록·노션 정밀 반복 업무</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="skydive-note">
+      💡 ChatGPT Plus($20)의 스카이다이브 한시 체험(주 1시간)은 <strong>2027년 1월 2일 종료</strong> 예정입니다. 체험 이후에도 월 $100 이상 결제하기 부담스럽다면, <strong>지정 폴더 격리 + 자동 검수 방식의 클로드 코드</strong>가 훨씬 실용적인 대안이 됩니다.
     </div>
   </section>
 
@@ -739,8 +867,8 @@
       <div class="faq-a">네. 36건 CSV로 원리를 확인한 뒤 Claude에게 ".xlsx 엑셀 파일도 동일하게 처리하고 저장해 줘"라고 지시하면 전용 도구(openpyxl)를 붙여 바로 처리합니다.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Q3. AI 유료 구독이 있어야 실습할 수 있나요?</div>
-      <div class="faq-a">네. Claude Code는 유료 요금제(Pro/Max/API)가 필요하며 이용료는 개인 부담입니다. 7장의 교대 도구인 Antigravity CLI는 Google 계정으로 로그인해 쓰며, 이용 범위와 요금은 Google 정책을 따릅니다.</div>
+      <div class="faq-q">Q3. 모바일이나 무료 AI 계정만 있어도 실습할 수 있나요?</div>
+      <div class="faq-a">아니요. 이 책은 <strong>PC(Windows·Mac) 환경</strong>과 <strong>유료 AI 구독(Claude Pro/Max/API, 월 $20+)</strong>을 사용 중인 분을 기준으로 합니다(모바일 전용·무료 AI 사용자 비추천). 단, 7장의 교대 도구인 Antigravity CLI는 Google 계정으로 로그인해 쓰며 이용 범위와 요금은 Google 정책을 따릅니다.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Q4. 인프런(₩4,950)과 크몽(₩10,000~₩19,000) 중 무엇을 선택해야 할까요?</div>
@@ -752,6 +880,27 @@
     클로드코드실무랩 · 말로 시키면 AI 팀이 일한다 (v8 · A4 80p+)
   </footer>
 </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('btnCopyPcLink');
+      var fb = document.getElementById('copyFeedback');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var url = 'https://miin1736.github.io/agent-cli-guide/?utm_source=mobile_copy';
+        function done() {
+          if (fb) fb.textContent = '✓ 복사 완료! 카톡 나에게 보내기로 PC에서 열어 보세요.';
+          setTimeout(function () { if (fb) fb.textContent = ''; }, 4500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(function () {
+            window.prompt('아래 주소를 복사해 PC에서 열어 보세요:', url);
+          });
+        } else {
+          window.prompt('아래 주소를 복사해 PC에서 열어 보세요:', url);
+        }
+      });
+    })();
+  </script>
   <script data-goatcounter="https://miin1635.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
